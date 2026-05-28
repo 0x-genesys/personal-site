@@ -1,15 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGithub, faFacebookF, faInstagram, faLinkedinIn, faAngellist, faTwitter } from '@fortawesome/fontawesome-free-brands';
+import { faEnvelope } from '@fortawesome/fontawesome-free-regular';
 
-import data from '../../data/contact';
+import Hamburger from './Hamburger';
+import routes from '../../data/routes';
+
+const socialLinks = [
+  { link: 'https://github.com/0x-genesys', label: 'Github', icon: faGithub },
+  { link: 'https://facebook.com/heisenberg1991', label: 'Facebook', icon: faFacebookF },
+  { link: 'https://www.instagram.com/0_ahuja_1/', label: 'Instagram', icon: faInstagram },
+  { link: 'https://www.linkedin.com/in/karanahuja24', label: 'LinkedIn', icon: faLinkedinIn },
+  { link: 'https://angel.co/karan-ahuja', label: 'Angel List', icon: faAngellist },
+  { link: 'https://twitter.com/Ahuja2014Ahuja', label: 'Twitter', icon: faTwitter },
+  { link: 'mailto:karan.ahuja2014@gmail.com', label: 'Email', icon: faEnvelope },
+];
 
 const Nav = () => (
   <section id="sidebar">
     <section id="intro">
       <Link to="/" className="logo">
-        <img src={`${BASE_PATH}/images/me_icon.jpg`} alt="" />
+        <img src={`${BASE_PATH}/images/me_icon.jpg`} alt="Karan Ahuja" />
       </Link>
       <header>
         <h2>Karan Ahuja</h2>
@@ -19,45 +31,42 @@ const Nav = () => (
 
     <section className="blurb">
       <h2>About</h2>
-      <p>Hi, I'm Karan. I like building products.
-            I am a <a href="https://manipal.edu/mit.html">Manipal Institute of Technology</a> graduate, MIT Alumni, and currently an AI specialist with 13+ years of backend engineering experience. I have a deep passion for AI, algorithmic coding, and software development. I am always eager to connect with like-minded individuals and explore new opportunities.
-      </p>
+      <p>AI Engineer with 13+ years of backend engineering experience. Deep passion for AI, distributed systems, and production ML.</p>
       <ul className="actions">
         <li>
-          {window.location.pathname !== `${BASE_PATH}/resume` ? <Link to="/resume" className="button">Learn More</Link> : <Link to="/about" className="button">About Me</Link>}
+          <Link to="/experience" className="button">Experience</Link>
         </li>
       </ul>
     </section>
 
     <section className="blurb">
-      <h2>Education</h2>
+      <h2>Explore</h2>
       <ul className="actions">
         <li>
-          <Link to="/education" className="button">View Certificates</Link>
+          <Link to="/projects" className="button">Projects</Link>
         </li>
-      </ul>
-    </section>
-
-    <section className="blurb">
-      <h2>Blog</h2>
-      <ul className="actions">
         <li>
-          <Link to="/blog" className="button">Read Latest Posts</Link>
+          <Link to="/blog" className="button">Blog</Link>
+        </li>
+        <li>
+          <Link to="/contact" className="button">Contact</Link>
         </li>
       </ul>
     </section>
 
     <section id="footer">
       <ul className="icons">
-        {data.map((s) => (
+        {socialLinks.map((s) => (
           <li key={s.label}>
-            <a href={s.link}>
+            <a href={s.link} aria-label={s.label}>
               <FontAwesomeIcon icon={s.icon} />
             </a>
           </li>
         ))}
       </ul>
-      <p className="copyright">&copy; Karan Ahuja <Link to="/">karanahuja.com</Link>.</p>
+      <p className="copyright">
+        &copy; {new Date().getFullYear()} <Link to="/">karanahuja.net</Link>
+      </p>
     </section>
   </section>
 );

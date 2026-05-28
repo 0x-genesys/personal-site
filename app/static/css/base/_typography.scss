@@ -1,16 +1,10 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Type */
+/* Typography */
 
 	body, input, select, textarea {
-		color: _palette(fg);
-		font-family: _font(family);
+		color: var(--fg);
+		font-family: var(--font-body);
 		font-size: 14pt;
-		font-weight: _font(weight);
+		font-weight: 400;
 		line-height: 1.75;
 
 		@include breakpoint(xlarge) {
@@ -26,11 +20,11 @@
 		}
 
 		@include breakpoint(small) {
-			font-size: 12pt;
+			font-size: 11pt;
 		}
 
 		@include breakpoint(xsmall) {
-			font-size: 12pt;
+			font-size: 11pt;
 		}
 	}
 
@@ -39,9 +33,9 @@
 			'color #{_duration(transition)} ease',
 			'border-bottom-color #{_duration(transition)} ease'
 		));
-		border-bottom: dotted 1px _palette(border-alt);
-		color: inherit;
+		color: var(--fg-bold);
 		text-decoration: none;
+		border-bottom: dotted 1px var(--border-hover);
 
 		&:before {
 			@include vendor('transition', (
@@ -50,18 +44,18 @@
 		}
 
 		&:hover {
+			color: var(--accent) !important;
 			border-bottom-color: transparent;
-			color: _palette(accent) !important;
 
 			&:before {
-				color: _palette(accent) !important;
+				color: var(--accent) !important;
 			}
 		}
 	}
 
 	strong, b {
-		color: _palette(fg-bold);
-		font-weight: _font(weight-bold);
+		color: var(--fg-bold);
+		font-weight: 600;
 	}
 
 	em, i {
@@ -73,38 +67,43 @@
 	}
 
 	h1, h2, h3, h4, h5, h6 {
-		color: _palette(fg-bold);
-		font-family: _font(family-heading);
-		font-weight: _font(weight-heading-bold);
-		letter-spacing: _font(kerning-heading);
-		line-height: 1.65;
+		color: var(--fg-bold);
+		font-family: var(--font-heading);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.35;
 		margin: 0 0 (_size(element-margin) * 0.5) 0;
-		text-transform: uppercase;
+		text-transform: none;
+	}
 
-		a {
-			color: inherit;
-			border-bottom: 0;
-		}
+	h1 {
+		font-size: 2.5em;
+		font-weight: 800;
 	}
 
 	h2 {
-		font-size: 1.1em;
+		font-size: 1.6em;
+		font-weight: 700;
 	}
 
 	h3 {
-		font-size: 0.9em;
+		font-size: 1.15em;
+		font-weight: 600;
 	}
 
 	h4 {
-		font-size: 0.7em;
+		font-size: 1em;
+		font-weight: 600;
 	}
 
 	h5 {
-		font-size: 0.7em;
+		font-size: 0.85em;
+		font-weight: 600;
 	}
 
 	h6 {
-		font-size: 0.7em;
+		font-size: 0.8em;
+		font-weight: 600;
 	}
 
 	sub {
@@ -120,38 +119,49 @@
 	}
 
 	blockquote {
-		border-left: solid 4px _palette(border);
+		border-left: solid 4px var(--accent);
 		font-style: italic;
 		margin: 0 0 _size(element-margin) 0;
 		padding: (_size(element-margin) / 4) 0 (_size(element-margin) / 4) _size(element-margin);
+		background: var(--bg-subtle);
+		border-radius: var(--radius-sm);
+		padding: var(--space-md) var(--space-lg);
 	}
 
 	code {
-		background: _palette(border-bg);
-		border: solid 1px _palette(border);
-		font-family: _font(family-fixed);
-		font-size: 0.9em;
+		background: var(--bg-code);
+		border: 1px solid var(--border);
+		font-family: var(--font-mono);
+		font-size: 0.88em;
 		margin: 0 0.25em;
-		padding: 0.25em 0.65em;
+		padding: 0.2em 0.5em;
+		border-radius: var(--radius-sm);
+		color: var(--fg-bold);
 	}
 
 	pre {
 		-webkit-overflow-scrolling: touch;
-		font-family: _font(family-fixed);
-		font-size: 0.9em;
+		font-family: var(--font-mono);
+		font-size: 0.88em;
 		margin: 0 0 _size(element-margin) 0;
+		background: var(--bg-code);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		padding: 1.2em 1.5em;
 
 		code {
 			display: block;
-			line-height: 1.75em;
-			padding: 1em 1.5em;
-			overflow-x: auto;
+			line-height: 1.8;
+			padding: 0;
+			margin: 0;
+			background: none;
+			border: 0;
 		}
 	}
 
 	hr {
 		border: 0;
-		border-bottom: solid 1px _palette(border);
+		border-bottom: solid 1px var(--border);
 		margin: _size(element-margin) 0;
 
 		&.major {

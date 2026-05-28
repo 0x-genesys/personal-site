@@ -1,8 +1,4 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
+// Page base - dark theme
 
 /* Basic */
 
@@ -24,7 +20,12 @@
 		}
 
 	body {
-		background: _palette(bg-alt);
+		background: var(--bg-primary);
+		color: var(--fg);
+		font-family: var(--font-body);
+		font-size: 14pt;
+		font-weight: 400;
+		line-height: 1.75;
 
 		// Prevents animation/transition "flicker" on page load.
 		// Automatically added/removed by js/main.js.
@@ -35,4 +36,28 @@
 				}
 			}
 
+		@include breakpoint(xlarge) {
+			font-size: 12pt;
+		}
+
+		@include breakpoint(large) {
+			font-size: 12pt;
+		}
+
+		@include breakpoint(medium) {
+			font-size: 12pt;
+		}
+
+		@include breakpoint(small) {
+			font-size: 11pt;
+		}
+
+		@include breakpoint(xsmall) {
+			font-size: 11pt;
+		}
+	}
+
+	// Smooth scroll for anchor links
+	html {
+		scroll-behavior: smooth;
 	}

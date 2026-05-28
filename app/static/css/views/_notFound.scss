@@ -1,6 +1,20 @@
-// Not found page (/*)
+/* Not found page */
 
 .not-found {
   text-align: center;
-  margin: 5em;
+  margin: 6em auto;
+  max-width: 400px;
+
+  h1 {
+    font-size: 4em;
+    font-weight: 800;
+    color: var(--fg-bold);
+    margin-bottom: var(--space-sm);
+  }
+
+  p {
+    font-size: 0.95em;
+    color: var(--fg-light);
+    margin-bottom: var(--space-xl);
+  }
 }

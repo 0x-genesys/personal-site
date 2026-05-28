@@ -1,72 +1,65 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
+/* Intro section - sidebar profile */
+/* Note: most intro styles moved to _sidebar.scss */
 
-/* Intro */
+#intro {
+	.logo {
+		border-bottom: 0;
+		display: inline-block;
+		margin: 0 0 (_size(element-margin) * 0.5) 0;
+		overflow: hidden;
+		position: relative;
 
-	#intro {
-		.logo {
-			border-bottom: 0;
-			display: inline-block;
-			margin: 0 0 (_size(element-margin) * 0.5) 0;
-			overflow: hidden;
-			position: relative;
+		img {
+			width: 5em;
+			height: 5em;
+			border-radius: 50%;
+			display: block;
+			object-fit: cover;
+			border: 2px solid var(--border);
+			transition: border-color var(--duration-normal) ease;
 
-			img {
-				width: 10em;
-				border-radius: 50%;
-				display: block;
-			}
-		}
-
-		header {
-			h2 {
-				font-size: 1.5em;
-				font-weight: _font(weight-heading-extrabold);
-			}
-
-			p {
-				font-size: 0.8em;
-			}
-		}
-
-		@include breakpoint(large) {
-			margin: 0 0 _size(section-spacing) 0;
-			text-align: center;
-
-			header {
-				h2 {
-					font-size: 2em;
-				}
-
-				p {
-					font-size: 0.7em;
-				}
-			}
-		}
-
-		@include breakpoint(small) {
-			margin: 0 0 _size(section-spacing-small) 0;
-			padding: 1.25em 0;
-
-			> :last-child {
-				margin-bottom: 0;
-			}
-
-			.logo {
-				margin: 0 0 (_size(element-margin) * 0.25) 0;
-			}
-
-			header {
-				h2 {
-					font-size: 1.25em;
-				}
-
-				> :last-child {
-					margin-bottom: 0;
-				}
+			&:hover {
+				border-color: var(--accent);
 			}
 		}
 	}
+
+	header {
+		h2 {
+			font-size: 1.1em;
+			font-weight: 700;
+			color: var(--fg-bold);
+			letter-spacing: normal;
+			text-transform: none;
+		}
+
+		p {
+			font-size: 0.8em;
+			color: var(--fg-light);
+		}
+	}
+
+	@include breakpoint(large) {
+		margin: 0 0 _size(section-spacing) 0;
+		text-align: center;
+
+		header {
+			h2 {
+				font-size: 1.3em;
+			}
+
+			p {
+				font-size: 0.75em;
+			}
+		}
+	}
+
+	@include breakpoint(small) {
+		margin: 0 0 _size(section-spacing-small) 0;
+		padding: 1.25em 0;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

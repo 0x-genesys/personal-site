@@ -1,21 +1,15 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Menu */
+/* Menu sidebar - dark theme */
 
 	#menu {
 		@include vendor('transform', 'translateX(#{_size(menu)})');
 		@include vendor('transition', (
-			'transform #{_duration(menu)} ease',
+			'transform #{_duration(menu)} var(--ease-out)',
 			'visibility #{_duration(menu)}'
 		));
 		-webkit-overflow-scrolling: touch;
-		background: _palette(bg);
-		border-left: solid 1px _palette(border);
-		box-shadow: none;
+		background: var(--bg-primary);
+		border-left: solid 1px var(--border);
+		box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
 		height: 100%;
 		max-width: 80%;
 		overflow-y: auto;
@@ -25,61 +19,46 @@
 		visibility: hidden;
 		width: _size(menu);
 		z-index: _misc(z-index-base) + 2;
+		padding: var(--space-2xl) var(--space-xl);
 
 		> * {
-			border-top: solid 1px _palette(border);
-			padding: _size(section-spacing);
-
-			> :last-child {
-				margin-bottom: 0;
-			}
-		}
-
-		> :first-child {
 			border-top: 0;
+			padding: 0;
 		}
 
 		.links {
 			list-style: none;
 			padding: 0;
+			margin-top: var(--space-xl);
 
 			> li {
-				border: 0;
-				border-top: dotted 1px _palette(border);
-				margin: 1.5em 0 0 0;
-				padding: 1.5em 0 0 0;
+				margin: var(--space-md) 0;
+				padding: 0;
 
 				a {
 					display: block;
 					border-bottom: 0;
+					padding: var(--space-sm) 0;
 
 					h3 {
 						@include vendor('transition', 'color #{_duration(transition)} ease');
-						font-size: 0.7em;
-					}
+						font-family: var(--font-body);
+						font-size: 0.95em;
+						font-weight: 600;
+						letter-spacing: normal;
+						text-transform: none;
+						color: var(--fg);
 
-					p {
-						font-family: _font(family-heading);
-						font-size: 0.6em;
-						font-weight: _font(weight-heading);
-						letter-spacing: _font(kerning-heading);
-						letter-spacing: _size(letter-spacing-alt);
-						margin-bottom: 0;
-						text-decoration: none;
-						text-transform: uppercase;
+						@include breakpoint(small) {
+							font-size: 1em;
+						}
 					}
 
 					&:hover {
 						h3 {
-							color: _palette(accent);
+							color: var(--accent) !important;
 						}
 					}
-				}
-
-				&:first-child {
-					border-top: 0;
-					margin-top: 0;
-					padding-top: 0;
 				}
 			}
 		}
@@ -90,8 +69,6 @@
 		}
 
 		@include breakpoint(small) {
-			> * {
-				padding: _size(section-spacing-small);
-			}
+			padding: var(--space-xl) var(--space-lg);
 		}
 	}

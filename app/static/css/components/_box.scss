@@ -1,15 +1,12 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
 /* Box */
 
 	.box {
-		border: solid 1px _palette(border);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		margin-bottom: _size(element-margin);
-		padding: 1.5em;
+		padding: var(--space-xl);
+		background: var(--bg-card);
+		box-shadow: var(--shadow-card);
 
 		> :last-child,
 		> :last-child > :last-child,
@@ -21,5 +18,7 @@
 			border: 0;
 			border-radius: 0;
 			padding: 0;
+			background: transparent;
+			box-shadow: none;
 		}
 	}

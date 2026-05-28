@@ -100,6 +100,17 @@ const Contact = () => {
             </a>
           </div>
         </div>
+        <div className="calendly-link">
+          <p>Or schedule a call directly:</p>
+          <a
+            href="https://calendly.com/karan-ahuja2014/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button"
+          >
+            Book a 30-min Call
+          </a>
+        </div>
         <ul className="icons">
           {data.map((s) => (
             <li key={s.label}>

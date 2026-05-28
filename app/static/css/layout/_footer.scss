@@ -1,26 +1,57 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Footer */
+/* Footer in sidebar */
 
 	#footer {
+		margin-top: auto;
+		padding-top: var(--space-md);
+		border-top: 1px solid var(--border);
+
 		.icons {
-			color: _palette(fg-light);
+			display: flex;
+			justify-content: center;
+			gap: var(--space-sm);
+			list-style: none;
+			margin-bottom: var(--space-sm);
+			padding: 0;
+
+			li a {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				color: var(--fg-light);
+				transition: all var(--duration-fast) ease;
+
+				&:hover {
+					color: var(--accent) !important;
+					background: var(--accent-subtle);
+				}
+
+				svg {
+					width: 18px;
+					height: 18px;
+					stroke-width: 1.8;
+				}
+			}
 		}
 
 		.copyright {
-			color: _palette(fg-light);
-			font-family: _font(family-heading);
-			font-size: 0.5em;
-			font-weight: _font(weight-heading);
-			letter-spacing: _font(kerning-heading);
-			text-transform: uppercase;
-		}
-
-		body.single & {
 			text-align: center;
+			color: var(--fg-muted);
+			font-family: var(--font-body);
+			font-size: 0.72em;
+			font-weight: 400;
+			letter-spacing: normal;
+			text-transform: none;
+			line-height: 1.6;
+
+			a {
+				color: var(--fg-light);
+
+				&:hover {
+					color: var(--accent) !important;
+				}
+			}
 		}
 	}

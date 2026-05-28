@@ -1,7 +1,28 @@
-// About page (/about)
+/* Stats page */
 
 #stats {
   table {
     width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+
+    th, td {
+      padding: var(--space-md);
+      color: var(--fg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      font-weight: 600;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      letter-spacing: normal;
+    }
   }
 }

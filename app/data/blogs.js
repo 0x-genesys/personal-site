@@ -4,9 +4,20 @@ const blogImports = {
   'algorithmic-trading-system': () => import('../data/blogs/algorithmic-trading-system.md'),
   'multimodal-medical-ai': () => import('../data/blogs/multimodal-medical-ai.md'),
   'blockchain-verification-platform': () => import('../data/blogs/blockchain-verification-platform.md'),
+  'ember-memory': () => import('../data/blogs/ember-memory.md'),
 };
 
 const blogs = [
+  {
+    id: 'ember-memory',
+    title: 'Your AI Agent Has an 85% Memory Problem',
+    subtitle: 'Why nobody has fixed it yet and what we are building with Ember',
+    link: '/blog/ember-memory',
+    date: 'May 2026',
+    readTime: '6 min read',
+    tags: ['AI', 'Agents', 'Infrastructure'],
+    description: 'The defining memory infrastructure challenge of the agent era: how to handle the 85% rediscovery tax.',
+  },
   {
     id: 'building-custom-llm',
     title: 'Building a Custom LLM from Scratch',
@@ -45,8 +56,11 @@ const blogs = [
     date: 'December 2018',
     readTime: '7 min read',
     tags: ['Blockchain', 'Web3', 'Startup'],
-    description: 'I built a blockchain verification platform that scaled to Bitcoin transaction volume and processed millions of transactions daily.',
+    description: 'I built a blockchain verification platform that scaled to Bitcoin transaction' +
+    '\n    ' +
+    'transaction volume and processed millions of transactions daily.',
   },
+  
 ];
 
 export { blogImports };

@@ -1,51 +1,46 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Button */
+/* Button - dark themed */
 
 	input[type="submit"],
 	input[type="reset"],
 	input[type="button"],
 	button,
 	.button {
-		@include vendor('appearance', 'none');
 		@include vendor('transition', (
 			'background-color #{_duration(transition)} ease',
 			'box-shadow #{_duration(transition)} ease',
-			'color #{_duration(transition)} ease'
+			'color #{_duration(transition)} ease',
+			'border-color #{_duration(transition)} ease'
 		));
 		background-color: transparent;
-		border: 0;
-		box-shadow: inset 0 0 0 1px _palette(border);
-		color: _palette(fg-bold) !important;
+		border: 1px solid var(--border-hover);
+		box-shadow: none;
+		color: var(--fg) !important;
 		cursor: pointer;
 		display: inline-block;
-		font-family: _font(family-heading);
-		font-size: 0.6em;
-		font-weight: _font(weight-heading-bold);
-		height: _size(element-height) * 1.75;
-		letter-spacing: _font(kerning-heading);
-		line-height: _size(element-height) * 1.75;
-		padding: 0 2.5em;
+		font-family: var(--font-body);
+		font-size: 0.82em;
+		font-weight: 600;
+		letter-spacing: normal;
+		line-height: 1;
+		padding: var(--space-sm) var(--space-xl);
 		text-align: center;
 		text-decoration: none;
-		text-transform: uppercase;
+		text-transform: none;
 		white-space: nowrap;
+		border-radius: var(--radius-sm);
 
 		&:hover {
-			box-shadow: inset 0 0 0 1px _palette(accent);
-			color: _palette(accent) !important;
+			border-color: var(--accent);
+			color: var(--accent) !important;
+			background: var(--accent-subtle);
+		}
 
-			&:active {
-				background-color: transparentize(_palette(accent), 0.95);
-			}
+		&:active {
+			background: rgba(124, 58, 237, 0.08);
 		}
 
 		&:before, &:after {
-			color: _palette(fg-light);
+			color: var(--fg-light);
 			position: relative;
 		}
 
@@ -66,21 +61,42 @@
 		}
 
 		&.big {
-			font-size: 0.7em;
-			padding: 0 3em;
+			font-size: 0.9em;
+			padding: var(--space-md) var(--space-2xl);
 		}
 
 		&.small {
-			font-size: 0.5em;
+			font-size: 0.75em;
+		}
+
+		&.accent {
+			background: var(--accent);
+			border-color: var(--accent);
+			color: #ffffff !important;
+
+			&:hover {
+				background: var(--accent-hover);
+				border-color: var(--accent-hover);
+				color: #ffffff !important;
+			}
+		}
+
+		&.outline {
+			background: transparent;
+			border: 1px solid var(--border-hover);
+			color: var(--fg-bold) !important;
+
+			&:hover {
+				border-color: var(--accent);
+				background: var(--accent-subtle);
+				color: var(--accent) !important;
+			}
 		}
 
 		&.disabled,
 		&:disabled {
 			@include vendor('pointer-events', 'none');
-			color: _palette(border) !important;
-
-			&:before {
-				color: _palette(border) !important;
-			}
+			color: var(--fg-muted) !important;
+			border-color: var(--border) !important;
 		}
 	}

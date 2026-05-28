@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import ReactMarkdown from 'react-markdown';
 
-import Main from '../layouts/Main';
 import blogs, { blogImports } from '../data/blogs';
 
 // Lazy load markdown files dynamically from blogImports
@@ -40,22 +39,18 @@ class BlogPost extends React.Component {
 
     if (loading) {
       return (
-        <Main>
-          <div className="post">
-            <p>Loading blog post...</p>
-          </div>
-        </Main>
+        <div className="post" style={{ padding: 'var(--space-2xl)' }}>
+          <p>Loading blog post...</p>
+        </div>
       );
     }
 
     if (!blog || !markdown) {
       return (
-        <Main>
-          <div className="post">
-            <p>Blog post not found.</p>
-            <Link to="/blog">Back to Blog</Link>
-          </div>
-        </Main>
+        <div className="post" style={{ padding: 'var(--space-2xl)' }}>
+          <p>Blog post not found.</p>
+          <Link to="/blog">Back to Blog</Link>
+        </div>
       );
     }
 
@@ -63,7 +58,7 @@ class BlogPost extends React.Component {
     const LinkRenderer = ({ ...children }) => <Link {...children} />;
 
     return (
-      <Main>
+      <>
         <Helmet title={blog.title} />
         <article className="post" id="blog-post">
           <header>
@@ -90,16 +85,12 @@ class BlogPost extends React.Component {
           <footer>
             <ul className="stats">
               {blog.tags.map((tag) => (
-                <li key={tag}>
-                  <span className="icon fa-tag">
-                    <span className="label">{tag}</span>
-                  </span>
-                </li>
+                <li key={tag}>{tag}</li>
               ))}
             </ul>
             <div className="actions">
               <span
-                className="button icon fa-share"
+                className="button"
                 onClick={(e) => {
                   e.preventDefault();
                   if (navigator.share) {
@@ -108,7 +99,6 @@ class BlogPost extends React.Component {
                       url: window.location.href,
                     }).catch(console.error);
                   } else {
-                    // Fallback: copy to clipboard
                     navigator.clipboard.writeText(window.location.href).then(() => {
                       alert('Link copied to clipboard!');
                     });
@@ -124,48 +114,48 @@ class BlogPost extends React.Component {
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blog.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="share-icon icon"
+                  className="share-icon"
                   title="Share on X (Twitter)"
                   aria-label="Share on X (Twitter)"
                 >
-                  <span className="icon fa-twitter" aria-hidden="true" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768M19.5 4l-6.768 6.768"/></svg>
                 </a>
                 <a
                   href={`https://www.linkedin.com/shareArticle?url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(blog.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="share-icon icon"
+                  className="share-icon"
                   title="Share on LinkedIn"
                   aria-label="Share on LinkedIn"
                 >
-                  <span className="icon fa-linkedin" aria-hidden="true" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
                 <a
                   href={`https://reddit.com/submit?url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(blog.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="share-icon icon"
+                  className="share-icon"
                   title="Share on Reddit"
                   aria-label="Share on Reddit"
                 >
-                  <span className="icon fa-reddit" aria-hidden="true" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM15 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M12 14c1.5 0 3 .8 3 2 0 1.5-3 3-3 3s-3-1.5-3-3c0-1.2 1.5-2 3-2z"/></svg>
                 </a>
                 <a
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="share-icon icon"
+                  className="share-icon"
                   title="Share on Facebook"
                   aria-label="Share on Facebook"
                 >
-                  <span className="icon fa-facebook" aria-hidden="true" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                 </a>
               </div>
-              <Link to="/blog" className="button icon fa-arrow-left">Back to Blog</Link>
+              <Link to="/blog" className="button">Back to Blog</Link>
             </div>
           </footer>
         </article>
-      </Main>
+      </>
     );
   }
 }

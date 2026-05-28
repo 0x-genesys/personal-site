@@ -1,15 +1,24 @@
-// Not found page
+/* Hamburger menu via react-burger-menu */
+
+.hamburger-container {
+  display: none;
+}
 
 .bm-item-list {
   margin-top: 0;
+  background: var(--bg-primary);
 }
 
 .menu-hover {
- margin-right: 1em;
+  color: var(--fg);
+  transition: color var(--duration-fast) ease;
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: var(--space-sm) 0;
 }
 
 .menu-hover:hover {
-  opacity: 0.5;
+  color: var(--accent) !important;
 }
 
 .hamburger-ul {
@@ -17,24 +26,70 @@
 
   li a h3 {
     border: 0;
-    border-top: dotted 1px rgba(160, 160, 160, 0.3);
-    margin: 1.5em 0 0 0;
-    padding: 1.5em 0 0 0;
+    border-top: 1px solid var(--border);
+    margin: var(--space-md) 0 0 0;
+    padding: var(--space-md) 0 0 0;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 0.95em;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+    transition: color var(--duration-fast) ease;
+
+    &:hover {
+      color: var(--accent) !important;
+    }
   }
 
   li a h3:hover {
-    color: _palette(accent);
+    color: var(--accent) !important;
   }
 
   li {
     display: block !important;
   }
 
-  h3 {
-    font-size: 0.7em;
-  }
-
   .index-li {
     border-top: none;
+  }
+}
+
+/* Burger icon button */
+#hambuger-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#hambuger-nav .open-menu,
+#hambuger-nav .close-menu {
+  position: fixed;
+  right: var(--space-lg);
+  top: var(--space-lg);
+  z-index: 1001;
+  cursor: pointer;
+  width: 28px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hambuger-nav .open-menu > .menu-hover {
+  font-size: 1.5em;
+  color: var(--fg-bold);
+  line-height: 1;
+}
+
+#hambuger-nav .close-menu > .menu-hover {
+  font-size: 1.5em;
+  color: var(--fg-bold);
+  line-height: 1;
+}
+
+@include breakpoint(medium) {
+  .hamburger-container  {
+    display: block !important;
   }
 }

@@ -56,10 +56,16 @@
 				> * {
 					@include icon;
 					border: 0;
+					transition: color var(--duration-fast) ease, transform var(--duration-fast) ease;
 
 					.label {
 						display: none;
 					}
+				}
+
+				> *:hover {
+					color: var(--accent) !important;
+					transform: translateY(-1px);
 				}
 			}
 		}

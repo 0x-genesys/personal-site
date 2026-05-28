@@ -26,9 +26,26 @@ class Main extends Component {
   }
 
   render() {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Karan Ahuja',
+      url: 'https://karanahuja.net',
+      image: 'https://karanahuja.net/images/me_icon.jpg',
+      jobTitle: 'AI Engineer & Staff Software Engineer',
+      alumniOf: 'Manipal Institute of Technology',
+      sameAs: [
+        'https://github.com/0x-genesys',
+        'https://www.linkedin.com/in/karanahuja24',
+        'https://twitter.com/Ahuja2014Ahuja',
+      ],
+    };
+
     return (
       <div id="wrapper">
-        <Helmet titleTemplate="%s | Karan Ahuja" defaultTitle="Karan Ahuja" />
+        <Helmet titleTemplate="%s | Karan Ahuja" defaultTitle="Karan Ahuja">
+          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        </Helmet>
         <Header />
         <div id="main">
           {this.props.children}

@@ -1,45 +1,112 @@
-// Misc.
-	$misc: (
-		z-index-base:				10000
+///
+/// Karan Ahuja Portfolio - Design Tokens
+/// Dark theme, technical, minimal
+///
+
+/* CSS Custom Properties */
+:root {
+  // Colors - Background
+  --bg-primary: #0a0a0f;
+  --bg-card: #1a1a2e;
+  --bg-card-hover: #1f1f35;
+  --bg-subtle: rgba(124, 58, 237, 0.06);
+  --bg-code: #12121a;
+
+  // Colors - Text
+  --fg-bold: #f0f0f5;
+  --fg: #b0b0b8;
+  --fg-light: #6a6a78;
+  --fg-muted: #4a4a56;
+
+  // Colors - Accent
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-subtle: rgba(124, 58, 237, 0.15);
+  --accent-glow: rgba(124, 58, 237, 0.4);
+
+  // Borders
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(124, 58, 237, 0.3);
+
+  // Typography
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-heading: 'Inter', sans-serif;
+
+  // Spacing
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  // Layout
+  --max-width: 1280px;
+  --header-height: 3.5rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  // Transitions
+  --duration-fast: 0.15s;
+  --duration-normal: 0.25s;
+  --duration-slow: 0.4s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  // Shadows
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 1px rgba(124, 58, 237, 0.15);
+  --shadow-glow: 0 0 20px var(--accent-glow);
+}
+
+// SCSS Variables for use with skel mixins
+/* Font */
+	$font: (
+		family:						var(--font-body),
+		family-fixed:				var(--font-mono),
+		family-heading:				var(--font-heading),
+		weight:						400,
+		weight-bold:				600,
+		weight-heading:				400,
+		weight-heading-bold:		700,
+		weight-heading-extrabold:	800,
+		kerning-heading:			-0.02em
 	);
 
 // Duration.
 	$duration: (
-		menu:						0.5s,
-		transition:					0.2s
+		menu:						0.35s,
+		transition:					0.25s
 	);
 
 // Size.
 	$size: (
 		element-height:				2.75em,
-		element-margin:				2em,
+		element-margin:				1.5em,
 		section-spacing:			3em,
 		section-spacing-small:		1.5em,
-		menu:						25em
+		menu:						18em
 	);
 
-// Font.
-	$font: (
-		family:						('Source Sans Pro', Helvetica, sans-serif),
-		family-fixed:				('Courier New', monospace),
-		family-heading:				('Raleway', Helvetica, sans-serif),
-		weight:						400,
-		weight-bold:				700,
-		weight-heading:				400,
-		weight-heading-bold:		800,
-		weight-heading-extrabold:	900,
-		kerning-heading:			0.25em
+// Misc.
+	$misc: (
+		z-index-base:		10000
 	);
 
-// Palette.
+// Palette (legacy, for skel mixins)
 	$palette: (
-		bg:							#ffffff,
-		bg-alt:						#f4f4f4,
-		fg:							#646464,
-		fg-bold:					#3c3b3b,
-		fg-light:					#aaaaaa,
-		border:						rgba(160,160,160,0.3),
-		border-bg:					rgba(160,160,160,0.075),
-		border-alt:					rgba(160,160,160,0.65),
-		accent:						#2e59ba
+		bg:							var(--bg-card),
+		bg-alt:						var(--bg-primary),
+		fg:							var(--fg),
+		fg-bold:					var(--fg-bold),
+		fg-light:					var(--fg-light),
+		border:						var(--border),
+		border-bg:					var(--bg-subtle),
+		border-alt:					var(--border-hover),
+		accent:						var(--accent)
 	);

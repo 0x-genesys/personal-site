@@ -1,5 +1,13 @@
 const projects = [
   {
+    title: 'Your AI Agent Has an 85% Memory Problem',
+    subtitle: 'Why nobody has fixed it yet and what we are building with Ember',
+    link: 'https://ember.release-agent.workers.dev/',
+    date: 'May 2026',
+    desc: 'The defining memory infrastructure challenge of the agent era: how to handle the 85% rediscovery tax.',
+    image: 'images/projects/ember.jpg',
+  },
+  {
     title: 'Project Apex: The SMA Bottleneck Pipeline',
     subtitle: 'Institutional-grade algorithmic trading system for Indian equities',
     link: 'https://medium.com/p/4a15c5c45bc9',
@@ -55,7 +63,7 @@ const projects = [
     image: 'images/projects/urbanclap.jpg',
     date: '2017-2018',
     desc: 'Boosted organic traffic for a now Unicorn startup. Urbanclap has done very well in SEO segment and service segment.',
-  }
+  },
 ];
 
 export default projects;

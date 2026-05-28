@@ -1,38 +1,41 @@
-///
-/// Future Imperfect by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Wrapper */
+/* Wrapper - centered dark layout */
 
 	#wrapper {
 		@include vendor('display', 'flex');
 		@include vendor('flex-direction', 'row-reverse');
-		@include vendor('transition', 'opacity #{_duration(menu)} ease');
 		margin: 0 auto;
-		max-width: 100%;
+		max-width: var(--max-width);
+		width: 100%;
 		opacity: 1;
-		padding: (_size(section-spacing) * 1.5);
-		width: 90em;
+		padding: var(--space-2xl);
+		gap: var(--space-2xl);
 
 		body.is-menu-visible & {
-			opacity: 0.15;
+			opacity: 1;
 		}
 
 		@include breakpoint(xlarge) {
-			padding: _size(section-spacing);
+			padding: var(--space-xl);
+			gap: var(--space-xl);
 		}
 
 		@include breakpoint(large) {
-			display: block;
+			@include vendor('flex-direction', 'column');
+			@include vendor('align-items', 'stretch');
+		}
+
+		@include breakpoint(medium) {
+			padding: var(--space-lg);
+			gap: var(--space-lg);
 		}
 
 		@include breakpoint(small) {
-			padding: _size(section-spacing-small);
+			display: block;
+			padding: var(--space-md);
+			gap: var(--space-md);
 		}
 
 		body.single & {
-			display: block;
+			display: flex;
 		}
 	}
