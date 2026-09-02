@@ -45,7 +45,7 @@ class BlogPost extends React.Component {
       );
     }
 
-    if (!blog || !markdown) {
+    if (!blog) {
       return (
         <div className="post" style={{ padding: 'var(--space-2xl)' }}>
           <p>Blog post not found.</p>
@@ -74,13 +74,17 @@ class BlogPost extends React.Component {
             </div>
           </header>
           <section>
-            <ReactMarkdown
-              source={markdown}
-              renderers={{
-                Link: LinkRenderer,
-              }}
-              escapeHtml={false}
-            />
+            {markdown ? (
+              <ReactMarkdown
+                source={markdown}
+                renderers={{
+                  Link: LinkRenderer,
+                }}
+                escapeHtml={false}
+              />
+            ) : (
+              <p>Post content will be published here soon.</p>
+            )}
           </section>
           <footer>
             <ul className="stats">

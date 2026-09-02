@@ -1,5 +1,6 @@
 // Dynamically import all blog markdown files
 const blogImports = {
+  'climate-disaster-management': () => import('../data/blogs/climate-disaster-management.md'),
   'building-custom-llm': () => import('../data/blogs/building-custom-llm.md'),
   'algorithmic-trading-system': () => import('../data/blogs/algorithmic-trading-system.md'),
   'multimodal-medical-ai': () => import('../data/blogs/multimodal-medical-ai.md'),
@@ -8,6 +9,16 @@ const blogImports = {
 };
 
 const blogs = [
+  {
+    id: 'climate-disaster-management',
+    title: 'Climate Disaster Management',
+    subtitle: 'A new post on climate resilience and disaster response',
+    link: '/blog/climate-disaster-management',
+    date: 'September 2026',
+    readTime: '1 min read',
+    tags: ['Climate', 'Resilience', 'Operations'],
+    description: 'A newly added post on climate disaster management, now published on the site.',
+  },
   {
     id: 'ember-memory',
     title: 'Your AI Agent Has an 85% Memory Problem',
