@@ -11,13 +11,13 @@ const blogImports = {
 const blogs = [
   {
     id: 'climate-disaster-management',
-    title: 'Climate Disaster Management',
-    subtitle: 'A new post on climate resilience and disaster response',
+    title: 'A Disaster Map Is Not a Decision',
+    subtitle: 'Building Climate Cascade Response with evidence-first, human-controlled disaster workflows',
     link: '/blog/climate-disaster-management',
     date: 'September 2026',
-    readTime: '1 min read',
-    tags: ['Climate', 'Resilience', 'Operations'],
-    description: 'A newly added post on climate disaster management, now published on the site.',
+    readTime: '9 min read',
+    tags: ['Climate', 'Disaster Response', 'AI'],
+    description: 'What I learned building Climate Cascade Response, an evidence-first, human-controlled workflow for post-disaster decision support.',
   },
   {
     id: 'ember-memory',

@@ -200,4 +200,3 @@ If you would like to see the workflow in action, [watch the project demo](https:
 ---
 
 *Technical note: This post reflects the retained project artifacts as of 31 August 2026. The current Nepal workflow is a decision-support simulation with human approval gates, not an operational dispatch system.*
-Post content will be published here soon.
