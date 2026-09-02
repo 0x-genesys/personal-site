@@ -249,6 +249,21 @@
       }
     }
 
+    .mermaid-diagram {
+      margin: 2em 0;
+      overflow-x: auto;
+      text-align: center;
+
+      svg {
+        height: auto;
+        max-width: 100%;
+      }
+    }
+
+    .mermaid-error {
+      color: var(--fg-light);
+    }
+
     a {
       color: var(--accent);
       text-decoration: none;

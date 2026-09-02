@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import ReactMarkdown from 'react-markdown';
+import mermaid from 'mermaid';
+import PropTypes from 'prop-types';
 
 import blogs, { blogImports } from '../data/blogs';
 
@@ -9,6 +11,76 @@ import blogs, { blogImports } from '../data/blogs';
 const getBlogContent = (id) => {
   const importFn = blogImports[id];
   return importFn ? importFn() : Promise.resolve(null);
+};
+
+let diagramNumber = 0;
+
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'strict',
+  theme: 'neutral',
+  flowchart: { useMaxWidth: true },
+});
+
+const MermaidDiagram = ({ value }) => {
+  const [svg, setSvg] = React.useState('');
+  const [error, setError] = React.useState(false);
+  const diagramId = React.useRef(`mermaid-diagram-${diagramNumber += 1}`);
+
+  React.useEffect(() => {
+    let disposed = false;
+
+    try {
+      mermaid.render(diagramId.current, value, (renderedSvg) => {
+        if (!disposed) {
+          setSvg(renderedSvg);
+          setError(false);
+        }
+      });
+    } catch (renderError) {
+      if (!disposed) {
+        setSvg('');
+        setError(true);
+      }
+    }
+
+    return () => {
+      disposed = true;
+    };
+  }, [value]);
+
+  if (error) {
+    return <pre className="mermaid-error">Unable to render this Mermaid diagram.</pre>;
+  }
+
+  // Mermaid sanitizes the generated SVG because strict security mode is enabled above.
+  // eslint-disable-next-line react/no-danger
+  return <div className="mermaid-diagram" dangerouslySetInnerHTML={{ __html: svg }} />;
+};
+
+MermaidDiagram.propTypes = {
+  value: PropTypes.string.isRequired,
+};
+
+const CodeRenderer = ({ language, value }) => {
+  if (language === 'mermaid') {
+    return <MermaidDiagram value={value} />;
+  }
+
+  return (
+    <pre>
+      <code className={language ? `language-${language}` : undefined}>{value}</code>
+    </pre>
+  );
+};
+
+CodeRenderer.propTypes = {
+  language: PropTypes.string,
+  value: PropTypes.string.isRequired,
+};
+
+CodeRenderer.defaultProps = {
+  language: undefined,
 };
 
 class BlogPost extends React.Component {
@@ -79,6 +151,7 @@ class BlogPost extends React.Component {
                 source={markdown}
                 renderers={{
                   Link: LinkRenderer,
+                  code: CodeRenderer,
                 }}
                 escapeHtml={false}
               />
