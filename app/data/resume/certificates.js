@@ -30,7 +30,7 @@ const certificates = [
     issued: 'Oct 2025 - Mar 2026',
     credentialId: '',
     skills: ['Generative AI', 'Machine Learning'],
-    thumbnail: 'cert_5.svg',
+    thumbnail: 'iit_cert.png',
   },
   {
     title: 'Linear Algebra for Machine Learning and Data Science',
